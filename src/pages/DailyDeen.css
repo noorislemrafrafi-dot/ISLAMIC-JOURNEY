@@ -1,0 +1,166 @@
+/* Daily Deen — warm ivory, Medina green and antique gold */
+.daily-deen-page {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 42px 5.5% 56px;
+  color: #26382f;
+}
+.daily-deen-page * { box-sizing: border-box; }
+.deen-welcome {
+  min-height: 270px;
+  padding: 38px 42px;
+  border-radius: 24px;
+  background: linear-gradient(115deg, #f2eee3 0%, #e9e6d8 58%, #dfe7dc 100%);
+  display: flex; align-items: center; justify-content: space-between; gap: 28px;
+  overflow: hidden; position: relative;
+}
+.deen-welcome::after {
+  content: ""; position: absolute; width: 320px; height: 320px; border: 1px solid rgba(153,127,69,.2);
+  border-radius: 50%; right: 12%; top: -190px; pointer-events: none;
+}
+.deen-welcome-copy { max-width: 650px; position: relative; z-index: 1; }
+.deen-eyebrow {
+  color: #9a7b3f; font-size: 10px; letter-spacing: 2px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.deen-welcome h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: clamp(36px, 5vw, 54px); line-height: 1.12; margin: 15px 0 12px; color: #254536; }
+.deen-welcome h1 span { color: #b08d4e; }
+.deen-welcome-copy > p { color: #657268; line-height: 1.75; max-width: 560px; margin: 0; font-size: 14px; }
+.deen-date-line { display: flex; align-items: center; gap: 9px; margin-top: 24px; color: #53685a; font-size: 12px; }
+.deen-welcome-art { width: 220px; min-width: 190px; display: flex; align-items: center; flex-direction: column; color: #8e7749; position: relative; z-index: 1; }
+.deen-art-ring { width: 142px; height: 142px; border: 1px solid rgba(145,119,65,.45); border-radius: 50%; display: grid; place-items: center; outline: 1px solid rgba(145,119,65,.2); outline-offset: 8px; color: #486652; }
+.deen-welcome-art > span { font-family: "Amiri", serif; font-size: 20px; margin-top: 24px; color: #315340; }
+.deen-welcome-art small { color: #8b8a78; font-size: 10px; letter-spacing: .5px; margin-top: 2px; }
+.deen-tabs { display: flex; gap: 8px; border-bottom: 1px solid #e9e5d9; margin: 30px 0 24px; }
+.deen-tabs button { border: 0; background: transparent; color: #788278; padding: 12px 18px; font: inherit; font-size: 13px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.deen-tabs button.active { color: #315641; border-bottom-color: #a88b52; font-weight: 650; }
+.deen-progress-card { background: #315642; border-radius: 20px; color: #fff; padding: 25px 30px; display: flex; justify-content: space-between; align-items: center; gap: 25px; margin-bottom: 22px; }
+.deen-progress-copy .deen-eyebrow { color: #d7c08b; }
+.deen-progress-copy h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: 24px; margin: 8px 0; }
+.deen-progress-copy p { color: #d2ded4; font-size: 12px; line-height: 1.6; margin: 0; max-width: 600px; }
+.deen-progress-ring { --progress: 0%; width: 88px; height: 88px; min-width: 88px; border-radius: 50%; background: conic-gradient(#d7bd80 var(--progress), rgba(255,255,255,.16) 0); display: grid; place-items: center; }
+.deen-progress-ring > div { width: 72px; height: 72px; border-radius: 50%; background: #315642; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.deen-progress-ring strong { font-size: 20px; font-weight: 600; }
+.deen-progress-ring span { font-size: 9px; color: #d4ddcf; }
+.deen-main-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(290px, .85fr); gap: 20px; align-items: start; }
+.deen-side-column { display: grid; gap: 20px; }
+.deen-panel { background: #fffefa; border: 1px solid #ece8dc; border-radius: 18px; padding: 23px; box-shadow: 0 7px 24px rgba(45,58,45,.035); min-width: 0; }
+.deen-panel-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; color: #9b8455; }
+.deen-panel-heading h2 { color: #2e4a39; font-family: "Playfair Display", Georgia, serif; font-size: 23px; font-weight: 500; margin: 7px 0 5px; }
+.deen-panel-heading p { color: #829087; font-size: 12px; margin: 0; line-height: 1.5; }
+.deen-habit-group-label { display: flex; align-items: center; gap: 8px; color: #9b8455; font-size: 9px; letter-spacing: 1.5px; font-weight: 750; margin: 25px 0 10px; }
+.deen-habit-list { display: grid; gap: 7px; }
+.deen-habit-row { display: flex; align-items: center; gap: 12px; padding: 11px 12px; background: #f8f7f1; border: 1px solid transparent; border-radius: 11px; transition: background .2s, border-color .2s; }
+.deen-habit-row.completed { background: #f0f5ef; border-color: #dbe8d9; }
+.deen-habit-check, .deen-habit-text, .deen-remove-habit { border: 0; background: transparent; cursor: pointer; padding: 0; }
+.deen-habit-check { display: grid; place-items: center; color: #a58a53; flex: 0 0 22px; }
+.deen-habit-row.completed .deen-habit-check { color: #4f8060; }
+.deen-habit-text { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; flex: 1; min-width: 0; text-align: left; }
+.deen-habit-text strong { color: #405448; font-size: 12px; font-weight: 650; }
+.deen-habit-text span { color: #92998f; font-size: 10px; }
+.deen-habit-row.completed .deen-habit-text strong { color: #68816e; }
+.deen-done-label { color: #568063; font-size: 9px; font-weight: 700; letter-spacing: .4px; }
+.deen-remove-habit { color: #a6a69a; padding: 5px; }
+.deen-remove-habit:hover { color: #a45e50; }
+.deen-add-habit { margin-top: 14px; }
+.deen-add-button { display: inline-flex; align-items: center; gap: 7px; color: #718575; border: 1px dashed #cbd4c8; background: transparent; padding: 9px 12px; border-radius: 9px; cursor: pointer; font-size: 11px; }
+.deen-add-habit-form { display: flex; flex-wrap: wrap; gap: 7px; }
+.deen-add-habit-form input { min-width: 120px; flex: 1; border: 1px solid #deded2; border-radius: 8px; padding: 9px 10px; background: #fff; color: #405448; font: inherit; font-size: 12px; }
+.deen-add-habit-form button { border: 0; border-radius: 8px; background: #315642; color: #fff; padding: 8px 13px; cursor: pointer; font-size: 11px; }
+.deen-add-habit-form button:disabled { opacity: .45; cursor: not-allowed; }
+.deen-add-habit-form .deen-cancel-add { background: #f0eee6; color: #667468; }
+.deen-panel-intro { color: #859087; font-size: 11px; line-height: 1.6; margin: 8px 0 17px; }
+.deen-dhikr-count { font-family: "Playfair Display", Georgia, serif; color: #315642; font-size: 48px; text-align: center; margin: 12px 0 3px; display: flex; flex-direction: column; line-height: 1.05; }
+.deen-dhikr-count span { font-family: inherit; color: #9b9d91; font-size: 11px; margin-top: 7px; }
+.deen-dhikr-progress { height: 5px; border-radius: 20px; background: #eeeae0; overflow: hidden; margin: 17px 0 12px; }
+.deen-dhikr-progress span { display: block; height: 100%; border-radius: inherit; background: #b49a61; transition: width .2s; }
+.deen-target-row { display: flex; align-items: center; justify-content: space-between; color: #8b9388; font-size: 10px; }
+.deen-target-row select { border: 1px solid #e4e0d5; border-radius: 7px; background: #fffefa; color: #536b58; padding: 5px 8px; font: inherit; }
+.deen-dhikr-button { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; margin: 15px 0 8px; padding: 12px; border: 0; border-radius: 10px; background: #315642; color: #fff; cursor: pointer; font: inherit; font-size: 12px; }
+.deen-dhikr-button:hover { background: #416b50; }
+.deen-dhikr-tools { display: flex; justify-content: center; gap: 16px; }
+.deen-dhikr-tools button { border: 0; background: transparent; color: #8c9489; font-size: 10px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; padding: 5px; }
+.deen-dhikr-tools button:disabled { opacity: .35; cursor: not-allowed; }
+.deen-note { display: block; color: #9b9c90; font-size: 9px; line-height: 1.6; margin-top: 13px; }
+.deen-quran-goal label { display: block; color: #7c887d; font-size: 11px; margin: 15px 0 8px; }
+.deen-pages-input { display: flex; align-items: center; gap: 9px; }
+.deen-pages-input input { width: 90px; padding: 9px 11px; border: 1px solid #e5e1d7; border-radius: 8px; color: #315642; background: #fff; font: inherit; font-size: 15px; }
+.deen-pages-input span { color: #9b9d91; font-size: 11px; }
+.deen-quran-goal > p { color: #969b91; font-size: 10px; line-height: 1.5; margin: 10px 0 0; }
+.deen-bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+.deen-bottom-grid textarea { width: 100%; resize: vertical; border: 1px solid #e8e4da; border-radius: 10px; padding: 12px; background: #fbfaf6; color: #405448; font: inherit; font-size: 12px; line-height: 1.6; outline: none; }
+.deen-bottom-grid textarea:focus, .deen-add-habit-form input:focus, .deen-pages-input input:focus { border-color: #a9b9a7; box-shadow: 0 0 0 3px rgba(90,126,94,.08); }
+.deen-bottom-grid textarea::placeholder { color: #b2b4aa; }
+.deen-char-count { display: block; text-align: right; color: #b0b0a5; font-size: 9px; margin-top: 5px; }
+.deen-intention-strip { margin-top: 20px; padding: 17px 20px; border: 1px solid #e9e4d6; border-radius: 14px; background: #f7f5ed; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.deen-intention-strip > div { display: flex; align-items: center; gap: 11px; color: #a28a58; }
+.deen-intention-strip > div div { display: flex; flex-direction: column; gap: 3px; }
+.deen-intention-strip strong { color: #405747; font-size: 11px; }
+.deen-intention-strip span { color: #92988d; font-size: 10px; }
+.deen-intention-strip input { width: min(48%, 440px); border: 1px solid #e4dfd2; border-radius: 8px; padding: 10px 12px; color: #405448; background: #fffefa; font: inherit; font-size: 11px; }
+.deen-autosave { display: flex; justify-content: center; align-items: center; gap: 6px; color: #8c9a8c; font-size: 10px; margin: 18px 0 0; }
+.deen-week-panel { padding: 30px; }
+.deen-week-summary { display: flex; align-items: baseline; gap: 12px; margin: 27px 0 20px; color: #829087; font-size: 12px; }
+.deen-week-summary strong { font-family: "Playfair Display", Georgia, serif; font-size: 42px; color: #315642; font-weight: 500; }
+.deen-week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.deen-week-day { border: 1px solid #eee9df; border-radius: 12px; background: #faf9f4; padding: 13px 8px; display: flex; flex-direction: column; align-items: center; gap: 7px; color: #899187; cursor: pointer; }
+.deen-week-day.selected { border-color: #a9b99f; background: #f0f5ed; }
+.deen-week-day.today strong { color: #315642; }
+.deen-week-day > span { font-size: 10px; }
+.deen-week-day > strong { font-size: 15px; color: #5a6d5e; }
+.deen-week-bar { width: 100%; height: 62px; background: #ebe9df; border-radius: 5px; display: flex; align-items: flex-end; overflow: hidden; }
+.deen-week-bar i { width: 100%; display: block; background: #9bb19a; border-radius: 4px 4px 0 0; }
+.deen-week-day small { font-size: 9px; color: #9a9d92; }
+.deen-week-footnote { display: flex; align-items: center; gap: 8px; margin-top: 22px; color: #93998e; font-size: 10px; line-height: 1.5; }
+.deen-week-footnote svg { color: #a68e59; min-width: 9px; }
+.deen-reminders-intro { margin: 6px 0 22px; }
+.deen-reminders-intro h2 { color: #2e4a39; font-family: "Playfair Display", Georgia, serif; font-size: 30px; font-weight: 500; margin: 10px 0; }
+.deen-reminders-intro p { color: #879187; font-size: 12px; }
+.deen-reminder-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+.deen-reminder-card { border: 1px solid #ece8dc; border-radius: 16px; padding: 22px; background: #fffefa; }
+.deen-reminder-icon { width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center; color: #9c8451; background: #f4f0e5; }
+.deen-reminder-card h3 { font-family: "Playfair Display", Georgia, serif; font-size: 18px; font-weight: 500; color: #355541; margin: 16px 0 8px; }
+.deen-reminder-card p { color: #879187; font-size: 11px; line-height: 1.75; margin: 0; }
+.deen-hadith-reminder { margin-top: 18px; border-radius: 16px; padding: 24px; background: #315642; color: #fff; text-align: center; }
+.deen-hadith-reminder > span { color: #d7c08b; font-family: "Amiri", serif; font-size: 25px; }
+.deen-hadith-reminder p { font-family: "Playfair Display", Georgia, serif; font-size: 19px; line-height: 1.6; max-width: 690px; margin: 8px auto; }
+.deen-hadith-reminder small { color: #d3ddcf; font-size: 10px; }
+.deen-source-note { text-align: center; margin: 17px auto 0; max-width: 760px; font-size: 10px; }
+.deen-footer { text-align: center; color: #8a7955; font-family: "Amiri", serif; font-size: 19px; margin-top: 38px; padding-top: 22px; border-top: 1px solid #ece8dc; }
+@media (max-width: 900px) {
+  .daily-deen-page { padding: 30px 4% 45px; }
+  .deen-main-grid { grid-template-columns: 1fr; }
+  .deen-side-column { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+@media (max-width: 650px) {
+  .deen-welcome { padding: 28px 23px; min-height: 0; }
+  .deen-welcome-art { display: none; }
+  .deen-progress-card { padding: 20px; }
+  .deen-progress-copy h2 { font-size: 20px; }
+  .deen-progress-ring { width: 72px; height: 72px; min-width: 72px; }
+  .deen-progress-ring > div { width: 59px; height: 59px; }
+  .deen-progress-ring strong { font-size: 16px; }
+  .deen-side-column, .deen-bottom-grid, .deen-reminder-grid { grid-template-columns: 1fr; }
+  .deen-panel { padding: 18px; }
+  .deen-tabs { gap: 0; }
+  .deen-tabs button { flex: 1; padding: 11px 5px; font-size: 11px; }
+  .deen-intention-strip { align-items: stretch; flex-direction: column; }
+  .deen-intention-strip input { width: 100%; }
+  .deen-week-panel { padding: 19px 13px; }
+  .deen-week-grid { gap: 5px; }
+  .deen-week-day { padding: 10px 3px; }
+  .deen-week-day > span { font-size: 8px; }
+  .deen-week-bar { height: 48px; }
+  .deen-week-day small { font-size: 8px; }
+}
+@media (max-width: 390px) {
+  .daily-deen-page { padding-left: 3%; padding-right: 3%; }
+  .deen-welcome h1 { font-size: 34px; }
+  .deen-progress-card { align-items: flex-start; }
+  .deen-progress-copy p { font-size: 11px; }
+  .deen-progress-ring { width: 62px; height: 62px; min-width: 62px; }
+  .deen-progress-ring > div { width: 50px; height: 50px; }
+  .deen-progress-ring strong { font-size: 14px; }
+  .deen-progress-ring span { font-size: 8px; }
+  .deen-habit-text span { line-height: 1.4; }
+}
