@@ -1,3 +1,4 @@
+
 from quran_service import (
     get_chapters,
     get_chapter_verses,
@@ -6,6 +7,8 @@ from quran_service import (
     get_chapter_audio,
     DEFAULT_TRANSLATION_ID,
 )
+import os
+
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from dotenv import load_dotenv
@@ -17,7 +20,22 @@ load_dotenv()
 
 app = Flask(__name__)
 
-CORS(app, origins=["http://localhost:5173"])
+# Allow the local frontend and the deployed Vercel frontend
+allowed_origins = ["http://localhost:5173"]
+
+frontend_url = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
+
+if frontend_url:
+    allowed_origins.append(frontend_url)
+
+CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": allowed_origins
+        }
+    }
+)
 
 
 @app.route("/", methods=["GET"])
@@ -214,4 +232,10 @@ def quran_chapter_audio(chapter_number, reciter_id):
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    debug_mode = os.getenv("FLASK_DEBUG", "False").lower() == "true"
+
+    app.run(
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", 5000)),
+        debug=debug_mode
+    )
