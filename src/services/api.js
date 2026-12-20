@@ -1,4 +1,6 @@
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = (
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:5000"
+).replace(/\/+$/, "");
 
 export async function checkBackend() {
   try {
@@ -60,7 +62,6 @@ export async function getAvailableTranslations() {
   return data.translations || [];
 }
 
-// Retrieve available Quran reciters
 export async function getQuranReciters() {
   const response = await fetch(`${API_URL}/api/quran/reciters`);
 
@@ -73,7 +74,6 @@ export async function getQuranReciters() {
   return result.data.reciters || [];
 }
 
-// Retrieve audio for one chapter and reciter
 export async function getChapterAudio(chapterNumber, reciterId) {
   const response = await fetch(
     `${API_URL}/api/quran/chapters/${chapterNumber}/audio/${reciterId}`

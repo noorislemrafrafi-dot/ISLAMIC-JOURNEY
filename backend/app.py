@@ -1,4 +1,11 @@
 
+import os
+
+from dotenv import load_dotenv
+
+# Load environment variables BEFORE importing Quran services.
+load_dotenv()
+
 from quran_service import (
     get_chapters,
     get_chapter_verses,
@@ -7,20 +14,15 @@ from quran_service import (
     get_chapter_audio,
     DEFAULT_TRANSLATION_ID,
 )
-import os
 
+import requests
 from flask import Flask, jsonify, request
 from flask_cors import CORS
-from dotenv import load_dotenv
-import requests
-
-# Load environment variables before importing Quran services
-load_dotenv()
 
 
 app = Flask(__name__)
 
-# Allow the local frontend and the deployed Vercel frontend
+# Allow local development and the deployed Vercel frontend.
 allowed_origins = ["http://localhost:5173"]
 
 frontend_url = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
